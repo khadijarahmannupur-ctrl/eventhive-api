@@ -15,8 +15,8 @@ export const initDB = async () => {
   password TEXT NOT NULL,
   role VARCHAR(20) NOT NULL DEFAULT 'attendee'
     CHECK (role IN ('attendee','organizer')),
-  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
  );
     `);
 
@@ -32,8 +32,8 @@ export const initDB = async () => {
   available_seats INT NOT NULL CHECK (available_seats >= 0),
   price NUMERIC(10,2) NOT NULL CHECK (price >= 0),
   organizer_id INT NOT NULL REFERENCES users(id),
-  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPYZ NOT NULL DEFAULT NOW(),
   CHECK (available_seats <= total_seats)
 );
         `);
@@ -47,8 +47,8 @@ export const initDB = async () => {
   total_price NUMERIC(10,2) NOT NULL,
   status VARCHAR(20) NOT NULL DEFAULT 'confirmed'
     CHECK (status IN ('confirmed','cancelled')),
-  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+  created_at TIMESTAMPYZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPYZ NOT NULL DEFAULT NOW()
 );
             `);
   } catch (error) {

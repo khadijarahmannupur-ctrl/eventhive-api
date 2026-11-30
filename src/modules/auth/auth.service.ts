@@ -33,9 +33,15 @@ export const login = async (b: { email: string; password: string }) => {
   const ok = user && (await bcrypt.compare(b.password, user.password));
   if (!ok) throw new AppError(401, "Invalid email or password");
 
-  const token = jwt.sign({ id: user.id, role: user.role }, env.JWT_SECRET, {
-    expiresIn: env.JWT_EXPIRES_IN as SignOptions["expiresIn"],
-  });
+  const options: SignOptions = {
+    expiresIn: env.JWT_EXPIRES_IN as any ,
+  };
+
+  const token = jwt.sign(
+    { id: user.id, role: user.role },
+    env.JWT_SECRET as string,
+    options,
+  );
   return {
     token,
     user: { id: user.id, name: user.name, email: user.email, role: user.role },

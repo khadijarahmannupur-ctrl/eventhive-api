@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import * as service from "../auth/service";
+import * as service from "./auth.service";
 
 export const signup = async (req: Request, res: Response) => {
   const data = await service.signup(req.body);
