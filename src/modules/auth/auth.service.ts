@@ -3,13 +3,9 @@ import jwt, { SignOptions } from "jsonwebtoken";
 import { pool } from "../../config/db";
 import { env } from "../../config/env";
 import { AppError } from "../../utils/AppError";
+import { ILoginPayload, ISignupPayload } from "./auth.interface";
 
-export const signup = async (b: {
-  name: string;
-  email: string;
-  password: string;
-  role?: string;
-}) => {
+export const signup = async (b: ISignupPayload) => {
   const exists = await pool.query("SELECT id FROM users WHERE email = $1", [
     b.email,
   ]);
@@ -25,7 +21,7 @@ export const signup = async (b: {
   return rows[0];
 };
 
-export const login = async (b: { email: string; password: string }) => {
+export const login = async (b: ILoginPayload) => {
   const { rows } = await pool.query("SELECT * FROM users WHERE email = $1", [
     b.email,
   ]);
@@ -34,12 +30,12 @@ export const login = async (b: { email: string; password: string }) => {
   if (!ok) throw new AppError(401, "Invalid email or password");
 
   const options: SignOptions = {
-    expiresIn: env.JWT_EXPIRES_IN as any ,
+    expiresIn: env.JWT_EXPIRES_IN as SignOptions["expiresIn"],
   };
 
   const token = jwt.sign(
     { id: user.id, role: user.role },
-    env.JWT_SECRET as string,
+    env.JWT_SECRET,
     options,
   );
   return {
