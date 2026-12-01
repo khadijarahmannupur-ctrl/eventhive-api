@@ -30,7 +30,7 @@ export const login = async (b: ILoginPayload) => {
   if (!ok) throw new AppError(401, "Invalid email or password");
 
   const options: SignOptions = {
-    expiresIn: env.JWT_EXPIRES_IN as SignOptions["expiresIn"],
+    expiresIn: env.JWT_EXPIRES_IN as NonNullable<SignOptions["expiresIn"]>,
   };
 
   const token = jwt.sign(
