@@ -37,15 +37,25 @@ export const parseId = (value: string | string[] | undefined): number => {
 };
 
 // ---------- auth ----------
-export const validateSignup = (req: Request, _res: Response, next: NextFunction) => {
+export const validateSignup = (
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+) => {
   const b = getBody(req);
   const errors: FieldError[] = [];
 
-  if (!isNonEmptyString(b.name)) errors.push({ field: "name", message: "Name is required" });
-  if (!isValidEmail(b.email)) errors.push({ field: "email", message: "Valid email is required" });
-  if (!isNonEmptyString(b.password)) errors.push({ field: "password", message: "Password is required" });
+  if (!isNonEmptyString(b.name))
+    errors.push({ field: "name", message: "Name is required" });
+  if (!isValidEmail(b.email))
+    errors.push({ field: "email", message: "Valid email is required" });
+  if (!isNonEmptyString(b.password))
+    errors.push({ field: "password", message: "Password is required" });
   if (b.role !== undefined && b.role !== "attendee" && b.role !== "organizer") {
-    errors.push({ field: "role", message: "Role must be attendee or organizer" });
+    errors.push({
+      field: "role",
+      message: "Role must be attendee or organizer",
+    });
   }
   throwIfErrors(errors);
 
@@ -58,12 +68,18 @@ export const validateSignup = (req: Request, _res: Response, next: NextFunction)
   next();
 };
 
-export const validateLogin = (req: Request, _res: Response, next: NextFunction) => {
+export const validateLogin = (
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+) => {
   const b = getBody(req);
   const errors: FieldError[] = [];
 
-  if (!isValidEmail(b.email)) errors.push({ field: "email", message: "Valid email is required" });
-  if (!isNonEmptyString(b.password)) errors.push({ field: "password", message: "Password is required" });
+  if (!isValidEmail(b.email))
+    errors.push({ field: "email", message: "Valid email is required" });
+  if (!isNonEmptyString(b.password))
+    errors.push({ field: "password", message: "Password is required" });
   throwIfErrors(errors);
 
   req.body = { email: b.email.trim().toLowerCase(), password: b.password };
@@ -87,28 +103,38 @@ const eventRules: Record<string, (v: unknown) => string | null> = {
       : "price must be a number, 0 or greater",
 };
 
-export const validateCreateEvent = (req: Request, _res: Response, next: NextFunction) => {
+export const validateCreateEvent = (
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+) => {
   const b = getBody(req);
   const errors: FieldError[] = [];
 
-  for (const key of Object.keys(eventRules)) {
-    const msg = eventRules[key](b[key]);
+  for (const [key, rule] of Object.entries(eventRules)) {
+    const msg = rule(b[key]);
     if (msg) errors.push({ field: key, message: msg });
   }
   throwIfErrors(errors);
   next();
 };
 
-export const validateUpdateEvent = (req: Request, _res: Response, next: NextFunction) => {
+export const validateUpdateEvent = (
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+) => {
   const b = getBody(req);
   const errors: FieldError[] = [];
 
-  const present = Object.keys(eventRules).filter((k) => b[k] !== undefined);
+  const present = Object.entries(eventRules).filter(
+    ([key]) => b[key] !== undefined,
+  );
   if (present.length === 0) {
     errors.push({ field: "body", message: "At least one field is required" });
   }
-  for (const key of present) {
-    const msg = eventRules[key](b[key]);
+  for (const [key, rule] of present) {
+    const msg = rule(b[key]);
     if (msg) errors.push({ field: key, message: msg });
   }
   throwIfErrors(errors);
@@ -116,14 +142,25 @@ export const validateUpdateEvent = (req: Request, _res: Response, next: NextFunc
 };
 
 // ---------- booking ----------
-export const validateCreateBooking = (req: Request, _res: Response, next: NextFunction) => {
+export const validateCreateBooking = (
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+) => {
   const b = getBody(req);
   const errors: FieldError[] = [];
 
   if (!isInt(b.event_id) || b.event_id <= 0 || b.event_id > 2147483647) {
-    errors.push({ field: "event_id", message: "event_id must be a positive integer" });
+    errors.push({
+      field: "event_id",
+      message: "event_id must be a positive integer",
+    });
   }
-  if (!isInt(b.tickets_booked) || b.tickets_booked < 1 || b.tickets_booked > 2147483647) {
+  if (
+    !isInt(b.tickets_booked) ||
+    b.tickets_booked < 1 ||
+    b.tickets_booked > 2147483647
+  ) {
     errors.push({ field: "tickets_booked", message: "Must be at least 1" });
   }
   throwIfErrors(errors);
