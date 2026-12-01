@@ -542,7 +542,7 @@ Returns only the bookings of the logged-in user, newest first. An empty list ret
 
 ## 🎤 Technical Interview Video
 
-Video link: https://drive.google.com/... (or https://youtu.be/...)
+Video link: https://drive.google.com/file/d/1JgQzxffRKQON6FG3hfgv6Sv1O6FdW_rp/view?usp=sharing
 
 Questions answered:
 1. JWT Authentication Flow
