@@ -6,9 +6,9 @@ Event & Ticket Booking Platform: a modular backend for managing community events
 
 | | |
 |---|---|
-| **Live Deployment** | https://your-app.onrender.com |
+| **Live Deployment** | https://eventhive-api-omega.vercel.app |
 | **GitHub Repository** | https://github.com/khadijarahmannupur-ctrl/eventhive-api |
-| **Interview Video** | https://drive.google.com/... (or https://youtu.be/...) |
+| **Interview Video** | https://drive.google.com/file/d/1JgQzxffRKQON6FG3hfgv6Sv1O6FdW_rp/view?usp=sharing |
 
 ## 📖 Overview
 
