@@ -7,7 +7,7 @@ Event & Ticket Booking Platform: a modular backend for managing community events
 | | |
 |---|---|
 | **Live Deployment** | https://your-app.onrender.com |
-| **GitHub Repository** | https://github.com/yourusername/eventhive-api |
+| **GitHub Repository** | https://github.com/khadijarahmannupur-ctrl/eventhive-api |
 | **Interview Video** | https://drive.google.com/... (or https://youtu.be/...) |
 
 ## 📖 Overview
@@ -76,7 +76,7 @@ Tables are created automatically on server start (`initDB()` in `src/config/db.t
 
 ```bash
 # 1. Clone
-git clone https://github.com/yourusername/eventhive-api.git
+git clone https://github.com/khadijarahmannupur-ctrl/eventhive-api.git
 cd eventhive-api
 
 # 2. Install dependencies
