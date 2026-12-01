@@ -3,7 +3,11 @@ import jwt from "jsonwebtoken";
 import { env } from "../config/env";
 import { AppError } from "../utils/AppError";
 
-export const authenticate = (req: Request, res: Response, next: NextFunction) => {
+export const authenticate = (
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+) => {
   const header = req.headers.authorization;
   if (!header) throw new AppError(401, "Authentication required");
 
@@ -11,7 +15,14 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
   if (!token) throw new AppError(401, "Authentication required");
 
   try {
-    const decoded = jwt.verify(token, env.JWT_SECRET) as { id: number; role: "attendee" | "organizer" };
+    const decoded = jwt.verify(token, env.JWT_SECRET);
+    if (
+      typeof decoded === "string" ||
+      !Number.isInteger(decoded.id) ||
+      (decoded.role !== "attendee" && decoded.role !== "organizer")
+    ) {
+      throw new Error("Invalid token payload");
+    }
     req.user = { id: decoded.id, role: decoded.role };
     next();
   } catch {
@@ -20,7 +31,7 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
 };
 
 export const authorize = (...roles: string[]) =>
-  (req: Request, res: Response, next: NextFunction) => {
+  (req: Request, _res: Response, next: NextFunction) => {
     if (!req.user || !roles.includes(req.user.role)) {
       throw new AppError(403, "You do not have permission to perform this action");
     }
