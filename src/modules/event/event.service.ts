@@ -34,7 +34,7 @@ export const getEventById = async (id: number) => {
   );
   if (!rows.length) throw new AppError(404, "Event not found");
   const { o_id, o_name, o_email, ...event } = rows[0];
-  // spec-এর key order মেলাতে organizer কে organizer_id এর পরে বসানো
+  // Keep timestamps after the nested organizer in the response.
   const { created_at, updated_at, ...rest } = event;
   return { ...rest, organizer: { id: o_id, name: o_name, email: o_email }, created_at, updated_at };
 };

@@ -1,4 +1,4 @@
-// event create-এর body
+// Data accepted when creating an event
 export interface ICreateEventPayload {
   title: string;
   description: string;
@@ -9,10 +9,10 @@ export interface ICreateEventPayload {
   price: number;
 }
 
-// event update-এর body (সব ফিল্ড optional)
+// Every event field is optional during an update
 export type IUpdateEventPayload = Partial<ICreateEventPayload>;
 
-// database-এর events table-এর একটা row
+// A row from the events table
 export interface IEvent {
   id: number;
   title: string;
@@ -22,13 +22,13 @@ export interface IEvent {
   location: string;
   total_seats: number;
   available_seats: number;
-  price: string; // NUMERIC pg থেকে string হয়ে আসে
+  price: string; // PostgreSQL returns NUMERIC values as strings
   organizer_id: number;
   created_at: Date;
   updated_at: Date;
 }
 
-// GET /events/:id এর response
+// Single event response with organizer details
 export interface IEventWithOrganizer extends IEvent {
   organizer: {
     id: number;

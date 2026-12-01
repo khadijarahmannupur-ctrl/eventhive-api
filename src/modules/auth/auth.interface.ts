@@ -1,6 +1,6 @@
 export type Role = "attendee" | "organizer";
 
-// signup-এ আসা body
+// Data accepted during signup
 export interface ISignupPayload {
   name: string;
   email: string;
@@ -8,13 +8,13 @@ export interface ISignupPayload {
   role?: Role;
 }
 
-// login-এ আসা body
+// Data accepted during login
 export interface ILoginPayload {
   email: string;
   password: string;
 }
 
-// database-এর users table-এর একটা row
+// A row from the users table
 export interface IUser {
   id: number;
   name: string;
@@ -25,10 +25,10 @@ export interface IUser {
   updated_at: Date;
 }
 
-// response-এ পাঠানো user (password ছাড়া)
+// Safe user data returned without the password
 export type IUserResponse = Omit<IUser, "password">;
 
-// JWT-র ভেতরের payload
+// Data stored in the JWT
 export interface IJwtPayload {
   id: number;
   role: Role;

@@ -5,7 +5,7 @@ export const createBooking = async (userId: number, b: { event_id: number; ticke
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
-    // FOR UPDATE: একই সময়ে দুজন বুক করলে race condition আটকায়
+    // Lock the event row so concurrent requests cannot overbook seats.
     const found = await client.query("SELECT * FROM events WHERE id = $1 FOR UPDATE", [b.event_id]);
     if (!found.rows.length) throw new AppError(404, "Event not found");
     const event = found.rows[0];
@@ -20,7 +20,7 @@ export const createBooking = async (userId: number, b: { event_id: number; ticke
       throw new AppError(400, "Insufficient available seats for this event");
     }
 
-    // price string আসে (যেমন "1500.00"), তাই cents এ গণনা করলে ভুল হয় না
+    // Calculate with cents to avoid floating-point rounding errors.
     const totalPrice = ((Math.round(Number(event.price) * 100) * b.tickets_booked) / 100).toFixed(2);
 
     await client.query(

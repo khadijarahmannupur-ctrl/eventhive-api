@@ -1,24 +1,24 @@
 export type BookingStatus = "confirmed" | "cancelled";
 
-// booking create-এর body
+// Data accepted when creating a booking
 export interface ICreateBookingPayload {
   event_id: number;
   tickets_booked: number;
 }
 
-// database-এর bookings table-এর একটা row
+// A row from the bookings table
 export interface IBooking {
   id: number;
   event_id: number;
   attendee_id: number;
   tickets_booked: number;
-  total_price: string; // NUMERIC তাই string
+  total_price: string; // PostgreSQL returns NUMERIC values as strings
   status: BookingStatus;
   created_at: Date;
   updated_at: Date;
 }
 
-// GET /bookings এর প্রতিটা item
+// A booking item with its event summary
 export interface IBookingWithEvent {
   id: number;
   event: {
